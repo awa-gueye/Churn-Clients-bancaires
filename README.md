@@ -88,3 +88,4 @@ notebook 03 (recherche d'hyperparamètres) est le plus long.
 5. Analyse des erreurs, importance des variables, SHAP et analyse coût / seuil.
 
 La graine aléatoire est fixée dans `src/config.py` (`RANDOM_STATE = 42`).
+# Churn-Clients-bancaires
