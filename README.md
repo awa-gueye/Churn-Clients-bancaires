@@ -2,8 +2,6 @@
 
 Projet Python, M1 Mathématiques et Apprentissage statistique, Université Paris-Saclay.
 
-Binôme : Awa GUEYE et Fatou Soumaya WADE.
-
 ## Question traitée
 
 À partir du profil et du comportement d'un client, peut-on identifier ceux qui
