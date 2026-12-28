@@ -74,6 +74,23 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 On peut aussi les ouvrir avec `jupyter notebook` et les exécuter un par un. Le
 notebook 03 (recherche d'hyperparamètres) est le plus long.
 
+## Résultats
+
+Modèle retenu (sur la validation) : XGBoost, seuil de décision 0,32. Performances sur le test interne (33 007 clients) :
+
+| Modèle | AUC ROC | AUC PR | Accuracy | Précision | Rappel | F1 |
+|---|---|---|---|---|---|---|
+| LightGBM | 0,890 | 0,731 | 0,856 | 0,655 | 0,675 | 0,665 |
+| XGBoost (retenu) | 0,890 | 0,730 | 0,851 | 0,635 | 0,697 | 0,664 |
+| Réseau de neurones | 0,887 | 0,724 | 0,853 | 0,644 | 0,680 | 0,662 |
+| Random Forest | 0,887 | 0,723 | 0,854 | 0,652 | 0,668 | 0,660 |
+| Extra Trees | 0,887 | 0,721 | 0,848 | 0,624 | 0,703 | 0,661 |
+| Plus proches voisins | 0,876 | 0,703 | 0,835 | 0,594 | 0,701 | 0,643 |
+| Régression logistique | 0,815 | 0,580 | 0,809 | 0,544 | 0,606 | 0,573 |
+| Classe majoritaire | 0,500 | 0,212 | 0,788 | 0,000 | 0,000 | 0,000 |
+
+Seuil propre à chaque modèle, choisi sur la validation. Les facteurs de départ les plus influents sont le nombre de produits, l'âge et l'inactivité.
+
 ## Démarche
 
 1. Exploration : déséquilibre de la cible, profils partants et restants, corrélations.
@@ -86,4 +103,3 @@ notebook 03 (recherche d'hyperparamètres) est le plus long.
 5. Analyse des erreurs, importance des variables, SHAP et analyse coût / seuil.
 
 La graine aléatoire est fixée dans `src/config.py` (`RANDOM_STATE = 42`).
-# Churn-Clients-bancaires
