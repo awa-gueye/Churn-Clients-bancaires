@@ -87,11 +87,11 @@ Le tableau ci-dessous sera mis à jour après l'exécution des notebooks.
    indicatrices, discrétisation de l'âge) pour capturer les effets identifiés.
 3. **Préparation** : séparation stratifiée 60 / 20 / 20, pipeline ColumnTransformer
    (one-hot et standardisation) ajusté sur l'entraînement uniquement.
-4. **Modélisation** : 9 modèles individuels (classe majoritaire, régression
-   logistique, KNN, MLP, Gradient Boosting, Random Forest, Extra Trees,
-   XGBoost, LightGBM), réglés par recherche aléatoire avec validation croisée
-   stratifiée (10 à 30 combinaisons par modèle). Modèles d'ensemble : stacking
-   et vote souple sur les 4 meilleurs.
+4. **Modélisation** : 8 modèles individuels (classe majoritaire, régression
+   logistique, KNN, MLP, Random Forest, Extra Trees, XGBoost, LightGBM),
+   réglés par recherche aléatoire avec validation croisée stratifiée (8 à 20
+   combinaisons par modèle). Modèles d'ensemble : stacking et vote souple
+   sur les 4 meilleurs.
 5. **Sélection** du modèle et du seuil sur la validation, évaluation finale sur
    le test.
 6. **Analyse des erreurs** : profils des erreurs, importance par permutation,

@@ -16,7 +16,6 @@ from lightgbm import LGBMClassifier
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import (
     ExtraTreesClassifier,
-    GradientBoostingClassifier,
     RandomForestClassifier,
     StackingClassifier,
     VotingClassifier,
@@ -60,99 +59,85 @@ def catalogue_modeles():
     """
     return {
         "Classe majoritaire": (DummyClassifier(strategy="most_frequent"), {}, 1),
-        "Regression logistique": (
+        "Régression logistique": (
             LogisticRegression(max_iter=2000, random_state=GRAINE),
             {
-                "C": [0.001, 0.01, 0.1, 1, 10],
+                "C": [0.01, 0.1, 1, 10],
                 "class_weight": [None, "balanced"],
             },
-            10,
+            8,
         ),
         "Plus proches voisins": (
             KNeighborsClassifier(),
             {
-                "n_neighbors": [21, 51, 101, 151],
+                "n_neighbors": [51, 101, 151],
                 "weights": ["uniform", "distance"],
                 "metric": ["euclidean", "manhattan"],
             },
-            10,
+            8,
         ),
-        "Reseau de neurones": (
-            MLPClassifier(early_stopping=True, max_iter=400, random_state=GRAINE),
+        "Réseau de neurones": (
+            MLPClassifier(early_stopping=True, max_iter=300, random_state=GRAINE),
             {
                 "hidden_layer_sizes": [(64,), (128,), (64, 32), (128, 64)],
                 "alpha": [1e-4, 1e-3, 1e-2],
                 "learning_rate_init": [0.001, 0.01],
-                "batch_size": [256, 512],
+                "batch_size": [512],
             },
-            12,
-        ),
-        "Gradient Boosting": (
-            GradientBoostingClassifier(random_state=GRAINE),
-            {
-                "n_estimators": [200, 300],
-                "learning_rate": [0.05, 0.1],
-                "max_depth": [3, 4, 5],
-                "min_samples_leaf": [10, 20, 50],
-                "subsample": [0.8, 1.0],
-            },
-            12,
+            10,
         ),
         "Random Forest": (
-            RandomForestClassifier(random_state=GRAINE, n_jobs=1),
+            RandomForestClassifier(random_state=GRAINE, n_jobs=-1),
             {
-                "n_estimators": [200, 400, 600],
-                "max_depth": [8, 12, 16, None],
-                "min_samples_leaf": [2, 5, 10, 20],
-                "max_features": ["sqrt", 0.3, 0.5],
-                "class_weight": [None, "balanced"],
+                "n_estimators": [200, 400],
+                "max_depth": [10, 16, None],
+                "min_samples_leaf": [5, 10, 20],
+                "max_features": ["sqrt", 0.3],
             },
-            20,
+            10,
         ),
         "Extra Trees": (
-            ExtraTreesClassifier(random_state=GRAINE, n_jobs=1),
+            ExtraTreesClassifier(random_state=GRAINE, n_jobs=-1),
             {
-                "n_estimators": [200, 400, 600],
-                "max_depth": [10, 14, 18, None],
-                "min_samples_leaf": [2, 5, 10],
-                "max_features": [0.3, 0.5, 0.8],
-                "class_weight": [None, "balanced"],
+                "n_estimators": [200, 400],
+                "max_depth": [12, 18, None],
+                "min_samples_leaf": [5, 10],
+                "max_features": [0.3, 0.5],
             },
-            20,
+            10,
         ),
         "XGBoost": (
             XGBClassifier(
                 tree_method="hist", eval_metric="logloss",
-                random_state=GRAINE, n_jobs=1,
+                random_state=GRAINE, n_jobs=-1,
             ),
             {
-                "n_estimators": [200, 400, 600, 800],
+                "n_estimators": [200, 400, 600],
                 "learning_rate": [0.01, 0.05, 0.1],
-                "max_depth": [3, 4, 6],
-                "min_child_weight": [1, 5, 10],
-                "subsample": [0.7, 0.8, 1.0],
-                "colsample_bytree": [0.6, 0.8, 1.0],
-                "reg_alpha": [0, 0.1, 1],
+                "max_depth": [4, 6],
+                "min_child_weight": [1, 5],
+                "subsample": [0.8, 1.0],
+                "colsample_bytree": [0.7, 1.0],
+                "reg_alpha": [0, 0.1],
                 "reg_lambda": [1, 5],
                 "scale_pos_weight": [1, 3.7],
             },
-            30,
+            20,
         ),
         "LightGBM": (
-            LGBMClassifier(random_state=GRAINE, n_jobs=1, verbose=-1),
+            LGBMClassifier(random_state=GRAINE, n_jobs=-1, verbose=-1),
             {
-                "n_estimators": [200, 400, 600, 800],
+                "n_estimators": [200, 400, 600],
                 "learning_rate": [0.01, 0.05, 0.1],
                 "num_leaves": [15, 31, 63],
-                "min_child_samples": [10, 20, 50],
-                "subsample": [0.7, 0.8, 1.0],
+                "min_child_samples": [10, 20],
+                "subsample": [0.8, 1.0],
                 "subsample_freq": [1],
-                "colsample_bytree": [0.6, 0.8, 1.0],
-                "reg_alpha": [0, 0.1, 1],
-                "reg_lambda": [0, 1, 5],
-                "class_weight": [None, "balanced"],
+                "colsample_bytree": [0.7, 1.0],
+                "reg_alpha": [0, 0.1],
+                "reg_lambda": [1, 5],
             },
-            30,
+            20,
         ),
     }
 
@@ -172,7 +157,7 @@ def regler_modele(nom, X, y):
         scoring="average_precision",
         cv=validation_croisee(),
         random_state=GRAINE,
-        n_jobs=-1,
+        n_jobs=1,
     )
     debut = time.perf_counter()
     recherche.fit(X, y)

@@ -1,9 +1,9 @@
-modèle,AUC PR (CV),écart-type (CV),durée (s),hyperparamètres
-XGBoost,0.7314136547503066,0.0054548284840607334,190,"{'subsample': 1.0, 'scale_pos_weight': 1, 'n_estimators': 600, 'min_child_weight': 20, 'max_depth': 3, 'learning_rate': 0.1, 'colsample_bytree': 0.7}"
-LightGBM,0.7311978904104756,0.004768171104322646,263,"{'subsample_freq': 1, 'subsample': 0.8, 'num_leaves': 63, 'n_estimators': 400, 'min_child_samples': 20, 'learning_rate': 0.02, 'colsample_bytree': 0.7, 'class_weight': None}"
-Random Forest,0.7255738199449924,0.004963254556821947,998,"{'n_estimators': 200, 'min_samples_leaf': 5, 'max_features': 0.5, 'max_depth': 12, 'class_weight': None}"
-Extra Trees,0.7253445281068054,0.005351423075437746,957,"{'n_estimators': 300, 'min_samples_leaf': 5, 'max_features': None, 'max_depth': 10, 'class_weight': 'balanced'}"
-Réseau de neurones,0.7218379857413025,0.006291140050010403,152,"{'hidden_layer_sizes': (64,), 'batch_size': 512, 'alpha': 0.01}"
-Plus proches voisins,0.7084008377253862,0.004536946738560438,611,"{'weights': 'distance', 'n_neighbors': 51}"
-Régression logistique,0.5934783386474988,0.0033055617781886657,12,"{'class_weight': None, 'C': 10}"
-Classe majoritaire,0.21160371642092507,2.4737323195145458e-05,4,{}
+modele,AUC PR (CV),ecart-type (CV),duree (s),hyperparametres
+LightGBM,0.7313879731413749,0.004975192599392863,1142,"{'subsample_freq': 1, 'subsample': 0.8, 'reg_lambda': 5, 'reg_alpha': 0.1, 'num_leaves': 15, 'n_estimators': 600, 'min_child_samples': 10, 'learning_rate': 0.05, 'colsample_bytree': 0.7}"
+XGBoost,0.731071106260764,0.0053921020638276265,569,"{'subsample': 0.8, 'scale_pos_weight': 1, 'reg_lambda': 5, 'reg_alpha': 0.1, 'n_estimators': 400, 'min_child_weight': 1, 'max_depth': 4, 'learning_rate': 0.05, 'colsample_bytree': 0.7}"
+Random Forest,0.7272547166734614,0.005994280260105132,2054,"{'n_estimators': 200, 'min_samples_leaf': 10, 'max_features': 0.3, 'max_depth': 10}"
+Extra Trees,0.7261476580528907,0.005723863825885918,1199,"{'n_estimators': 400, 'min_samples_leaf': 5, 'max_features': 0.3, 'max_depth': 12}"
+Réseau de neurones,0.7249715566276462,0.005343103914195377,3247,"{'learning_rate_init': 0.001, 'hidden_layer_sizes': (128,), 'batch_size': 512, 'alpha': 0.01}"
+Plus proches voisins,0.7139477138606661,0.005387765694339401,1581,"{'weights': 'distance', 'n_neighbors': 101, 'metric': 'manhattan'}"
+Régression logistique,0.6969830961539359,0.005282500976105338,53,"{'class_weight': None, 'C': 10}"
+Classe majoritaire,0.21160371642092507,2.4737323195145458e-05,3,{}
