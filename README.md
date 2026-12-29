@@ -102,8 +102,7 @@ Placer `train.csv` dans `data/raw/`, puis exécuter les notebooks dans l'ordre
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/01_exploration.ipynb notebooks/02_preprocessing.ipynb notebooks/03_modeling.ipynb notebooks/04_error_analysis.ipynb
 ```
 
-On peut aussi les ouvrir avec `jupyter notebook` et les exécuter un par un. Le
-notebook 03 (recherche d'hyperparamètres) est le plus long.
+On peut aussi les ouvrir avec `jupyter notebook` et les exécuter un par un.
 
 ## Limites
 
