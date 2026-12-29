@@ -34,24 +34,54 @@ pas la cible). Il n'est pas versionné : le placer dans `data/raw/train.csv`.
 
 Les colonnes `id`, `CustomerId` et `Surname` sont retirées (non prédictives).
 
+## Étapes clés
+
+1. **Exploration** : analyse du déséquilibre de la cible (21 % de churn), des
+   profils partants et restants, et des effets non linéaires (âge, nombre de
+   produits).
+2. **Feature engineering** : création de 7 variables supplémentaires
+   (interactions, indicatrices, discrétisation de l'âge).
+3. **Préparation** : séparation stratifiée 60 / 20 / 20, pipeline
+   ColumnTransformer (one-hot et standardisation) ajusté sur l'entraînement
+   uniquement.
+4. **Modélisation** : 8 modèles individuels (classe majoritaire, régression
+   logistique, KNN, MLP, Random Forest, Extra Trees, XGBoost, LightGBM),
+   réglés par recherche aléatoire avec validation croisée stratifiée. Modèles
+   d'ensemble : stacking et vote souple sur les 4 meilleurs.
+5. **Sélection** du modèle et du seuil de décision sur la validation,
+   évaluation finale sur le test interne.
+6. **Analyse des erreurs** : profils des erreurs, importance par permutation,
+   interprétabilité SHAP (globale et individuelle), analyse coût / seuil avec
+   hypothèses explicites et analyse de sensibilité.
+
+La graine aléatoire est fixée dans `src/config.py` (`RANDOM_STATE = 42`).
+
+## Technologies utilisées
+
+| Catégorie | Bibliothèques |
+|---|---|
+| Manipulation de données | pandas, numpy |
+| Apprentissage statistique | scikit-learn, imbalanced-learn |
+| Gradient boosting | XGBoost, LightGBM |
+| Interprétabilité | SHAP |
+| Visualisation | matplotlib, seaborn |
+| Notebooks | Jupyter |
+| Langage | Python 3.12 |
+
+Les versions exactes sont fixées dans `requirements.txt`.
+
 ## Organisation du dépôt
 
 ```
 bank-churn/
-  data/raw/          train.csv 
-  data/processed/    jeux train / validation / test
+  data/raw/          train.csv (non versionné)
+  data/processed/    jeux train / validation / test (générés)
   notebooks/         01_exploration, 02_preprocessing, 03_modeling, 04_error_analysis
   src/               config, data_loading, feature_engineering, preprocessing,
                      models, evaluation, visualisation
   reports/figures/   graphiques et tableaux produits par les notebooks
   models/            modèles entraînés (générés, non versionnés)
 ```
-
-## Dépendances
-
-Python 3.12. Les versions des bibliothèques sont fixées dans `requirements.txt`
-(pandas, numpy, scikit-learn, imbalanced-learn, xgboost, lightgbm, shap,
-matplotlib, seaborn, jupyter).
 
 ## Relancer le projet
 
@@ -74,48 +104,6 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 
 On peut aussi les ouvrir avec `jupyter notebook` et les exécuter un par un. Le
 notebook 03 (recherche d'hyperparamètres) est le plus long.
-
-## Résultats
-
-Modèle retenu (sur la validation) : XGBoost, seuil de décision 0,34.
-Performances sur le test interne (33 007 clients, seuil optimisé par modèle) :
-
-| Modèle | AUC ROC | AUC PR | Accuracy | Rappel | F1 |
-|---|---|---|---|---|---|
-| LightGBM | 0,890 | 0,730 | 0,852 | 0,684 | 0,662 |
-| XGBoost (retenu) | 0,890 | 0,730 | 0,855 | 0,679 | 0,664 |
-| Vote souple | 0,889 | 0,729 | 0,855 | 0,674 | 0,662 |
-| Stacking | 0,890 | 0,729 | 0,852 | 0,688 | 0,663 |
-| Random Forest | 0,888 | 0,726 | 0,850 | 0,697 | 0,662 |
-| Réseau de neurones | 0,886 | 0,725 | 0,846 | 0,701 | 0,659 |
-| Extra Trees | 0,887 | 0,722 | 0,846 | 0,698 | 0,658 |
-| Plus proches voisins | 0,880 | 0,710 | 0,848 | 0,664 | 0,649 |
-| Régression logistique | 0,871 | 0,694 | 0,843 | 0,673 | 0,644 |
-| Classe majoritaire | 0,500 | 0,212 | 0,788 | 0,000 | 0,000 |
-
-Les facteurs de départ les plus influents sont le nombre de produits, l'âge
-et l'inactivité.
-
-## Démarche
-
-1. **Exploration** : déséquilibre de la cible, profils partants et restants,
-   effets non linéaires (âge, nombre de produits), corrélations.
-2. **Feature engineering** : création de 7 variables supplémentaires (interactions,
-   indicatrices, discrétisation de l'âge) pour capturer les effets identifiés.
-3. **Préparation** : séparation stratifiée 60 / 20 / 20, pipeline ColumnTransformer
-   (one-hot et standardisation) ajusté sur l'entraînement uniquement.
-4. **Modélisation** : 8 modèles individuels (classe majoritaire, régression
-   logistique, KNN, MLP, Random Forest, Extra Trees, XGBoost, LightGBM),
-   réglés par recherche aléatoire avec validation croisée stratifiée (8 à 20
-   combinaisons par modèle). Modèles d'ensemble : stacking et vote souple
-   sur les 4 meilleurs.
-5. **Sélection** du modèle et du seuil sur la validation, évaluation finale sur
-   le test.
-6. **Analyse des erreurs** : profils des erreurs, importance par permutation,
-   interprétabilité SHAP (globale et individuelle), analyse coût / seuil avec
-   sensibilité aux hypothèses.
-
-La graine aléatoire est fixée dans `src/config.py` (`RANDOM_STATE = 42`).
 
 ## Limites
 
