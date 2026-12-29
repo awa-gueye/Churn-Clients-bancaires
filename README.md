@@ -41,7 +41,8 @@ bank-churn/
   data/raw/          train.csv (non versionné)
   data/processed/    jeux train / validation / test (générés)
   notebooks/         01_exploration, 02_preprocessing, 03_modeling, 04_error_analysis
-  src/               config, data_loading, preprocessing, models, evaluation, visualisation
+  src/               config, data_loading, feature_engineering, preprocessing,
+                     models, evaluation, visualisation
   reports/figures/   graphiques et tableaux produits par les notebooks
   models/            modèles entraînés (générés, non versionnés)
 ```
@@ -76,30 +77,34 @@ notebook 03 (recherche d'hyperparamètres) est le plus long.
 
 ## Résultats
 
-Modèle retenu (sur la validation) : XGBoost, seuil de décision 0,32. Performances sur le test interne (33 007 clients) :
-
-| Modèle | AUC ROC | AUC PR | Accuracy | Précision | Rappel | F1 |
-|---|---|---|---|---|---|---|
-| LightGBM | 0,890 | 0,731 | 0,856 | 0,655 | 0,675 | 0,665 |
-| XGBoost (retenu) | 0,890 | 0,730 | 0,851 | 0,635 | 0,697 | 0,664 |
-| Réseau de neurones | 0,887 | 0,724 | 0,853 | 0,644 | 0,680 | 0,662 |
-| Random Forest | 0,887 | 0,723 | 0,854 | 0,652 | 0,668 | 0,660 |
-| Extra Trees | 0,887 | 0,721 | 0,848 | 0,624 | 0,703 | 0,661 |
-| Plus proches voisins | 0,876 | 0,703 | 0,835 | 0,594 | 0,701 | 0,643 |
-| Régression logistique | 0,815 | 0,580 | 0,809 | 0,544 | 0,606 | 0,573 |
-| Classe majoritaire | 0,500 | 0,212 | 0,788 | 0,000 | 0,000 | 0,000 |
-
-Seuil propre à chaque modèle, choisi sur la validation. Les facteurs de départ les plus influents sont le nombre de produits, l'âge et l'inactivité.
+Le tableau ci-dessous sera mis à jour après l'exécution des notebooks.
 
 ## Démarche
 
-1. Exploration : déséquilibre de la cible, profils partants et restants, corrélations.
-2. Préparation : séparation stratifiée 60 / 20 / 20, pipeline `ColumnTransformer`
+1. **Exploration** : déséquilibre de la cible, profils partants et restants,
+   effets non linéaires (âge, nombre de produits), corrélations.
+2. **Feature engineering** : création de 7 variables supplémentaires (interactions,
+   indicatrices, discrétisation de l'âge) pour capturer les effets identifiés.
+3. **Préparation** : séparation stratifiée 60 / 20 / 20, pipeline ColumnTransformer
    (one-hot et standardisation) ajusté sur l'entraînement uniquement.
-3. Modélisation : classe majoritaire et régression logistique (références), puis
-   plus proches voisins, réseau de neurones, Random Forest, Extra Trees, XGBoost et
-   LightGBM, réglés par validation croisée stratifiée.
-4. Sélection du modèle et du seuil sur la validation, évaluation finale sur le test.
-5. Analyse des erreurs, importance des variables, SHAP et analyse coût / seuil.
+4. **Modélisation** : 9 modèles individuels (classe majoritaire, régression
+   logistique, KNN, MLP, Gradient Boosting, Random Forest, Extra Trees,
+   XGBoost, LightGBM), réglés par recherche aléatoire avec validation croisée
+   stratifiée (10 à 30 combinaisons par modèle). Modèles d'ensemble : stacking
+   et vote souple sur les 4 meilleurs.
+5. **Sélection** du modèle et du seuil sur la validation, évaluation finale sur
+   le test.
+6. **Analyse des erreurs** : profils des erreurs, importance par permutation,
+   interprétabilité SHAP (globale et individuelle), analyse coût / seuil avec
+   sensibilité aux hypothèses.
 
 La graine aléatoire est fixée dans `src/config.py` (`RANDOM_STATE = 42`).
+
+## Limites
+
+Le jeu de données ne contient pas de dimension temporelle : on ne connaît ni la
+date d'observation ni l'historique des interactions du client avec la banque.
+Le modèle prédit donc un risque de départ à partir d'un instantané statique du
+profil client, sans pouvoir exploiter d'éventuelles tendances (baisse d'activité,
+retraits progressifs). En production, l'ajout de variables temporelles
+(fréquence des transactions, évolution du solde) améliorerait la prédiction.

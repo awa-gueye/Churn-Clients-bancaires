@@ -1,5 +1,6 @@
 """Paramètres partagés : graine aléatoire, chemins, noms de colonnes, couleurs."""
 
+
 from pathlib import Path
 
 RANDOM_STATE = 42
@@ -25,6 +26,17 @@ VARIABLES_NUMERIQUES = [
 ]
 # Variables déjà codées en 0/1 : elles sont transmises sans transformation
 VARIABLES_BINAIRES = ["HasCrCard", "IsActiveMember"]
+
+# Variables construites (feature engineering)
+VARIABLES_CONSTRUITES = [
+    "Age_x_NumOfProducts",
+    "Balance_par_Salaire",
+    "Solde_nul",
+    "Produits_3_ou_plus",
+    "Tranche_age",
+    "Score_x_Age",
+    "Ancien_inactif",
+]
 
 # Couleurs des graphiques (palette lisible par les daltoniens)
 COULEUR_RESTANT = "#2a78d6"
