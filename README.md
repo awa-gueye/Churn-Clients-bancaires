@@ -77,7 +77,24 @@ notebook 03 (recherche d'hyperparamètres) est le plus long.
 
 ## Résultats
 
-Le tableau ci-dessous sera mis à jour après l'exécution des notebooks.
+Modèle retenu (sur la validation) : XGBoost, seuil de décision 0,34.
+Performances sur le test interne (33 007 clients, seuil optimisé par modèle) :
+
+| Modèle | AUC ROC | AUC PR | Accuracy | Rappel | F1 |
+|---|---|---|---|---|---|
+| LightGBM | 0,890 | 0,730 | 0,852 | 0,684 | 0,662 |
+| XGBoost (retenu) | 0,890 | 0,730 | 0,855 | 0,679 | 0,664 |
+| Vote souple | 0,889 | 0,729 | 0,855 | 0,674 | 0,662 |
+| Stacking | 0,890 | 0,729 | 0,852 | 0,688 | 0,663 |
+| Random Forest | 0,888 | 0,726 | 0,850 | 0,697 | 0,662 |
+| Réseau de neurones | 0,886 | 0,725 | 0,846 | 0,701 | 0,659 |
+| Extra Trees | 0,887 | 0,722 | 0,846 | 0,698 | 0,658 |
+| Plus proches voisins | 0,880 | 0,710 | 0,848 | 0,664 | 0,649 |
+| Régression logistique | 0,871 | 0,694 | 0,843 | 0,673 | 0,644 |
+| Classe majoritaire | 0,500 | 0,212 | 0,788 | 0,000 | 0,000 |
+
+Les facteurs de départ les plus influents sont le nombre de produits, l'âge
+et l'inactivité.
 
 ## Démarche
 
