@@ -38,8 +38,8 @@ Les colonnes `id`, `CustomerId` et `Surname` sont retirées (non prédictives).
 
 ```
 bank-churn/
-  data/raw/          train.csv (non versionné)
-  data/processed/    jeux train / validation / test (générés)
+  data/raw/          train.csv 
+  data/processed/    jeux train / validation / test
   notebooks/         01_exploration, 02_preprocessing, 03_modeling, 04_error_analysis
   src/               config, data_loading, feature_engineering, preprocessing,
                      models, evaluation, visualisation
