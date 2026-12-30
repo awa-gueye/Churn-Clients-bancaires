@@ -21,7 +21,7 @@ def retirer_identifiants(donnees):
     return donnees.drop(columns=config.COLONNES_IDENTIFIANTS, errors="ignore")
 
 
-def separer_donnees(donnees, part_validation=0.2, part_test=0.2):
+def separer_donnees(donnees, part_validation=0.1, part_test=0.2):
     """Sépare les données en trois jeux stratifiés sur la cible.
 
     Retourne un dictionnaire {nom du jeu: (X, y)}.

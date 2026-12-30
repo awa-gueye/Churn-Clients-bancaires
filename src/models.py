@@ -74,7 +74,7 @@ def catalogue_modeles():
                 "weights": ["uniform", "distance"],
                 "metric": ["euclidean", "manhattan"],
             },
-            8,
+            6,
         ),
         "Réseau de neurones": (
             MLPClassifier(early_stopping=True, max_iter=300, random_state=GRAINE),
@@ -84,7 +84,7 @@ def catalogue_modeles():
                 "learning_rate_init": [0.001, 0.01],
                 "batch_size": [512],
             },
-            10,
+            8,
         ),
         "Random Forest": (
             RandomForestClassifier(random_state=GRAINE, n_jobs=-1),
@@ -189,7 +189,7 @@ def construire_stacking(modeles_base, X, y):
     stacking = StackingClassifier(
         estimators=estimateurs,
         final_estimator=LogisticRegression(max_iter=1000, random_state=GRAINE),
-        cv=validation_croisee(),
+        cv=StratifiedKFold(n_splits=3, shuffle=True, random_state=GRAINE),
         stack_method="predict_proba",
         passthrough=False,
         n_jobs=-1,

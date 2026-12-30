@@ -41,13 +41,13 @@ Les colonnes `id`, `CustomerId` et `Surname` sont retirées (non prédictives).
    produits).
 2. **Feature engineering** : création de 7 variables supplémentaires
    (interactions, indicatrices, discrétisation de l'âge).
-3. **Préparation** : séparation stratifiée 60 / 20 / 20, pipeline
+3. **Préparation** : séparation stratifiée 70 / 10 / 20, pipeline
    ColumnTransformer (one-hot et standardisation) ajusté sur l'entraînement
    uniquement.
 4. **Modélisation** : 8 modèles individuels (classe majoritaire, régression
    logistique, KNN, MLP, Random Forest, Extra Trees, XGBoost, LightGBM),
    réglés par recherche aléatoire avec validation croisée stratifiée. Modèles
-   d'ensemble : stacking et vote souple sur les 4 meilleurs.
+   d'ensemble : stacking et vote souple sur les 3 meilleurs.
 5. **Sélection** du modèle et du seuil de décision sur la validation,
    évaluation finale sur le test interne.
 6. **Analyse des erreurs** : profils des erreurs, importance par permutation,
